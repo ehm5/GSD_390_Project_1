@@ -4,12 +4,13 @@ public class EnemyDemo : MonoBehaviour
 {
     private int HEALTH = 100; // Gives enemy 100 starting health
     private int SPEED = 3; // Gives enemy 3 starting speed
+    [SerializeField] private float rotationSpeed = 90f; // attribute that lets rotation speed be adjusted in the inspector
 
     void TakeDamage(int damage) // Take damage function
     {
         HEALTH -= damage;
     }
-    
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -28,12 +29,20 @@ public class EnemyDemo : MonoBehaviour
 
         character = new Friend(); // Assign friend object
         character.MakeSound();
+         
+        Renderer cubeRenderer = GetComponentInChildren<Renderer>(); // Generic method to get renderer component from the child which is the cube
+
+        if (cubeRenderer != null) // Check if the renderer actually exists before changing the cube color
+        {
+            cubeRenderer.material.color = Color.red; // set the cube material color to red
+        }
     }
 
     // Update is called once per frame
     void Update()
     {
-        
+        // rotate cube using deltaTime for rotation that is frame independent
+        transform.Rotate(0f, rotationSpeed*Time.deltaTime, rotationSpeed*Time.deltaTime); 
     }
 }
 
@@ -60,5 +69,4 @@ public class Friend : NPC // Friend Class using polymorphism from parent NPC
         Debug.Log("Hello Player!");
     }
 }
-
 
