@@ -23,6 +23,8 @@ public class TableTiltController : MonoBehaviour
         inputX = 0f;  // Reset input values every frame
         inputZ = 0f;
 
+        if (GameManager.instance == null || !GameManager.instance.IsPlaying) return;
+
         if (Input.GetKey(KeyCode.W)) // W tilts the table forward
         {
             Debug.Log("W Pressed");
@@ -71,6 +73,8 @@ public class TableTiltController : MonoBehaviour
     // FixedUpdate handles the table rotation
     void FixedUpdate()
     {
+        if (GameManager.instance == null || !GameManager.instance.IsPlaying) return;
+
         tiltX = Mathf.Clamp(tiltX + inputX * 80f * Time.fixedDeltaTime, -40f, 40f); // Calculate forward and backward tilt using X-axis input
         tiltZ = Mathf.Clamp(tiltZ + inputZ * 80f * Time.fixedDeltaTime, -40f, 40f);  // Calculate left and right tilt using Z-axis input
         tableBody.MoveRotation(Quaternion.Euler(tiltX, 0f, tiltZ)); // Apply both tilt angles to the table's Rigidbody

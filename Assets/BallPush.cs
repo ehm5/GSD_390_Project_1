@@ -19,6 +19,8 @@ public class BallPush : MonoBehaviour
     // FixedUpdate is called at physics intervals
     void FixedUpdate()
     {
+        if (GameManager.instance == null || !GameManager.instance.IsPlaying) return;
+
         timer += Time.fixedDeltaTime; // Increment timer using physics timesteps
 
         if (timer >= pushInterval)  // Push the ball every 2 seconds by default
