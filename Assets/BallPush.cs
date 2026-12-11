@@ -6,9 +6,6 @@ public class BallPush : MonoBehaviour
 
     private Rigidbody rb; // Used to apply force
 
-    [SerializeField] private float pushStrength = 0.8f; // Push strength and time interval
-    [SerializeField] private float pushInterval = 2f;
-
     private float timer = 0f; // Timer to track when next push happens
 
     void Start()
@@ -23,7 +20,7 @@ public class BallPush : MonoBehaviour
 
         timer += Time.fixedDeltaTime; // Increment timer using physics timesteps
 
-        if (timer >= pushInterval)  // Push the ball every 2 seconds by default
+        if (timer >= GameManager.instance.PushInterval)  // Push the ball every 2 seconds by default
         {
             timer = 0f; // Reset timer
             PushBall(); // Call the push function
@@ -57,7 +54,7 @@ public class BallPush : MonoBehaviour
         }
 
         // Apply an instantaneous push to the ball
-        rb.AddForce(direction * pushStrength, ForceMode.Impulse);
+        rb.AddForce(direction * GameManager.instance.PushStrength, ForceMode.Impulse); ;
 
         Debug.Log("Ball pushed: " + direction);
     }
